@@ -441,6 +441,141 @@ a:focus-visible, button:focus-visible {
   .page__title { font-size: 1.85rem; }
 }
 
+/* Conference calendar and compact research resources */
+.conference-dashboard {
+  padding: 1.2rem;
+  border: 1px solid #dce6ee;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f0f6fa, #fafcfe 45%, #fff9ed);
+}
+
+.ddl-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  .page-kicker { margin: 0 0 0.2rem; font-size: 0.65rem; }
+  h1 { margin: 0; color: $primary-color; font-size: 1.8rem; letter-spacing: -0.04em; }
+}
+
+.ddl-source-link { flex-shrink: 0; font-size: 0.75rem; font-weight: 600; }
+.ddl-intro { margin: 0.45rem 0 1rem; color: #637489; font-size: 0.8rem; }
+.ddl-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; align-items: center; }
+.ddl-topics { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+.ddl-topics button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d5e0e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #53687c;
+  font-family: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+
+  &[aria-pressed="true"] { border-color: #2f637b; background: #2f637b; color: #fff; }
+  &:hover { border-color: #5e8da4; }
+}
+
+.ddl-view-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #617185;
+  font-size: 0.7rem;
+  font-weight: 400;
+
+  select { width: auto; max-width: 100%; margin: 0; padding: 0.3rem; border: 1px solid #d5e0e8; border-radius: 5px; background: #fff; font: inherit; }
+}
+
+.ddl-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0 0.6rem;
+  color: #607186;
+  font-size: 0.65rem;
+
+  p { margin: 0; font-weight: 600; }
+  i { margin-right: 0.25rem; }
+}
+
+.ddl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.ddl-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid #dce5ec;
+  border-top: 3px solid #c2d3df;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(36, 59, 83, 0.035);
+
+  &.has-deadline { border-top-color: #6c9bae; }
+  p { margin: 0; }
+}
+
+.ddl-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem;
+
+  h3 { margin: 0; color: $primary-color; font-size: 1rem; font-weight: 700; }
+}
+
+.ddl-year { margin-left: 0.15rem; color: #62758a; font-size: 0.8rem; font-weight: 400; }
+.ddl-ranks { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.ddl-ranks a { padding: 0.1rem 0.3rem; border: 1px solid #eed3a0; border-radius: 4px; background: #fff4dd; color: #82581f; font-size: 0.6rem; font-weight: 600; text-decoration: none; }
+.ddl-card .ddl-description { margin: 0.3rem 0 0.6rem; color: #667588; font-size: 0.65rem; line-height: 1.4; }
+.ddl-card .ddl-meeting { display: flex; align-items: baseline; gap: 0.4rem; margin-top: 0.25rem; color: #52687c; font-size: 0.73rem; line-height: 1.4; }
+.ddl-meeting i { flex: 0 0 12px; color: #81a0b2; text-align: center; }
+.ddl-deadline { margin-top: 0.7rem; padding: 0.6rem; border-radius: 6px; background: linear-gradient(110deg, #fff5df, #fffaf1); }
+.ddl-event-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem; color: #7a5b29; font-size: 0.63rem; }
+.ddl-countdown { padding: 0.1rem 0.35rem; border-radius: 4px; background: #f6e5bf; color: #7a5317; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ddl-main-date { display: block; margin: 0.25rem 0 0; color: #3c4b59; font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ddl-card .ddl-secondary-date { margin-top: 0.25rem; color: #627384; font-size: 0.65rem; }
+.ddl-card .ddl-registration-note { margin-top: 0.3rem; color: #9a621c; font-size: 0.65rem; }
+.ddl-card .ddl-round-note { margin-top: 0.25rem; color: #7c725e; font-size: 0.64rem; line-height: 1.4; }
+.ddl-inactive-label { color: #6d7680; font-size: 0.72rem; font-weight: 500; }
+.ddl-rounds { margin-top: 0.5rem; font-size: 0.65rem; }
+.ddl-rounds summary { color: #657f91; cursor: pointer; }
+.ddl-rounds ul { margin: 0.45rem 0; padding: 0; list-style: none; }
+.ddl-rounds li { padding: 0.35rem 0; border-bottom: 1px solid #edf1f5; }
+.ddl-rounds .is-past { color: #687583; }
+.ddl-card-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.65rem; }
+.ddl-empty { grid-column: 1 / -1; padding: 1rem; border: 1px dashed #c4d3df; border-radius: 6px; color: #62768a; font-size: 0.8rem; }
+.ddl-data-status { margin: 0.75rem 0 0; color: #5b7b71; font-size: 0.65rem; }
+.ddl-data-status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 0.4rem; border-radius: 50%; background: #438b73; }
+.ddl-data-status.is-cached { color: #8b682a; }
+.ddl-data-status.is-cached::before { background: #c18a36; }
+.ddl-attribution { margin: 0.15rem 0 0; color: #637488; font-size: 0.6rem; }
+.ddl-scope { margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid #e0e8ee; color: #607488; font-size: 0.65rem; }
+.ddl-scope summary { cursor: pointer; }
+.ddl-scope p { margin: 0.5rem 0 0; }
+.resources-intro { margin: 0 0 0.75rem; color: #637489; font-size: 0.8rem; }
+.research-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.65rem; }
+.resource-group { padding: 0.8rem; border: 1px solid #dfe7ee; border-radius: 8px; background: #fff; font-size: 0.75rem; }
+.resource-group summary { color: #365a70; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.resource-group summary > i { margin-right: 0.3rem; color: #7596a8; }
+.resource-group summary > span { display: block; margin: 0.2rem 0 0 1.35rem; color: #637489; font-size: 0.65rem; font-weight: 400; }
+.resource-group h4 { margin: 0.8rem 0 0.3rem; font-size: 0.8rem; }
+.resource-group ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+
+@media (max-width: 639px) {
+  .conference-dashboard { padding: 0.8rem; }
+  .ddl-heading h1 { font-size: 1.5rem; }
+  .ddl-grid, .research-resources { grid-template-columns: minmax(0, 1fr); }
+  .ddl-topics button, .ddl-view-label select { min-height: 44px; }
+  .ddl-card-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ddl-main-date { font-size: 1rem; }
+}
+
 /* Publications */
 .publications-intro {
   display: flex;

@@ -48,6 +48,7 @@ winget install --id RubyInstallerTeam.RubyWithDevKit.3.3 --exact --scope user --
 | 学术师承树 | `_data/genealogy.yml`（主干）、`_data/genealogy_branches.yml`（高校任职的博士校友分支；页面为 `_pages/academic-roots.md`；头像为 `images/genealogy/`） |
 | 论文资料与资源链接 | `_publications/`（页面为 `_pages/publications.md`，条目模板为 `_includes/archive-single.html`） |
 | 会议、期刊等级 | `_data/venue_rankings.yml`（CCF 2026 / ICORE2026，含官方来源及核查日期） |
+| Conference DDLs 与学习资源 | `_pages/misc.md`、`assets/js/conference-deadlines.mjs`；备用会议快照为 `_data/conference_deadlines.json` |
 | 数据集表格与下载链接 | `_pages/datasets.md` |
 | 大学、学会标识 | `images/logos/`；原图来源记录在 `_data/branding.yml` |
 | 顶部导航 | `_data/navigation.yml` |
@@ -82,6 +83,17 @@ Tidbit 的师承树按导师到学生的顺序显示六代人物，学校和年�
 构建后运行 `bundle exec ruby _tests/genealogy_test.rb` 核对人物、学校、年份、链接和头像。
 
 本地启动同时加载 `_config.yml` 和 `_config.dev.yml`，使用本地网址并关闭访问统计。
+
+Miscellaneous 顶部的 Conference DDLs 在打开页面时读取 CCFDDL 的公开 `conference/initial.json`，
+停留期间每 15 分钟刷新数据、每 30 秒刷新倒计时，无须服务器或 API key。
+按最近的摘要注册或正文投稿时间排序，可筛选研究方向，切换到全部会议查看待公布日期和已截止的届次。
+所有投稿时间统一为香港时间；原始时间和时区保留在日期提示中，Pacific Time 按夏令时换算。
+多轮与月度投稿均保留，Short Paper 和源数据中的暂定说明明确显示，不推算未公布的日期。
+网络失败时保留最近可用的数据并显示其日期；本地备用快照来自 CCFDDL（MIT 授权，见 `assets/data/ccfddl-LICENSE.txt`）。
+新增关注会议时更新模块的 `VENUES` 与备用快照；课程、书籍及阅读列表保留在四个折叠分组中。
+运行 `node --test _tests/conference_deadlines_test.mjs` 检查时区、摘要门槛、多轮截止和失败处理；
+构建后运行 `bundle exec ruby _tests/misc_test.rb` 检查页面结构与资源链接。
+
 GitHub Pages 继续使用 `_config.yml`；本地预览无需提交或推送，线上网站不会因本地修改而自动更新。
 不要直接修改生成的 `_site/`，它会在下次构建时被覆盖。
 
