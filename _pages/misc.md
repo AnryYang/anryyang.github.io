@@ -107,4 +107,4 @@ redirect_from:
 </div>
 
 <script type="application/json" id="conference-snapshot">{{ site.data.conference_deadlines | jsonify | replace: '<', '\u003c' }}</script>
-<script type="module" src="{{ base_path }}/assets/js/conference-deadlines.mjs?v={{ site.time | date: '%s' }}"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/conference-deadlines.mjs?v={{ site.time | date: '%s' }}"></script>
