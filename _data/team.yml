@@ -49,11 +49,11 @@ current:
   - name: Mr MENG Jiaxing
     background: HKBU
     role: UG student (Intern)
-    research: Biochemical Data Analytics
+    research: Bioinformatics
   - name: Ms LI Weiye
     background: SCU
     role: UG student (Intern)
-    research: Agentic Recommender & Personalized AI
+    research: Agentic Recommendation
 
 former:
   - name: Mr ZHOU Yubo
