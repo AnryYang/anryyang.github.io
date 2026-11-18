@@ -36,24 +36,24 @@ current:
     url: https://xanderzhou2022.github.io
     background: B.Sc. ShanghaiTech Univ.
     role: RPg student (2026 Fall)
-    research: Data Agents
+    research: Data Agents & Tabular Data Analytics
   - name: Mr WU Donghao
     url: https://scholar.google.com/citations?user=WGzwx5UAAAAJ
     background: B.Sc., M.Sc. CUHK-SZ
     role: RPg student (2026 Fall)
-    research: LLMs
+    research: Efficient Diffusion Models
   - name: Mr LIANG Rongguang
     background: B.Sc. DLUT
     role: RPg student (2026 Fall)
-    research: LLMs
+    research: Model Merging & Efficient LLMs
   - name: Mr MENG Jiaxing
     background: HKBU
     role: UG student (Intern)
-    research: Biomedical Data Analytics
+    research: Biochemical Data Analytics
   - name: Ms LI Weiye
     background: SCU
     role: UG student (Intern)
-    research: Recommender Systems
+    research: Agentic Recommender & Personalized AI
 
 former:
   - name: Mr ZHOU Yubo

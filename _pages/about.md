@@ -27,7 +27,7 @@ I am currently an Assistant Professor in the Department of Computer Science at H
     </ul>
   </section>
   <section class="research-interest">
-    <h3><i class="fas fa-brain" aria-hidden="true"></i> Large-scale AI systems</h3>
+    <h3><i class="fas fa-brain" aria-hidden="true"></i> AI Systems</h3>
     <ul>
       <li><strong>Personalized AI systems:</strong> LLM-based/generative recommendation, conversational recommendation, personalized assistant, etc.</li>
       <li><strong>Agent systems:</strong> data agents, search agents, etc.</li>
