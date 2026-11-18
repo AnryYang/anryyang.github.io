@@ -1,13 +1,13 @@
 export const VENUES = {
   'DB/sigmod': ['SIGMOD', 'data'], 'DB/vldb': ['VLDB', 'data'],
-  'DB/icde': ['ICDE', 'data'], 'DB/pods': ['PODS', 'data'],
+  'DB/icde': ['ICDE', 'data'], 'DB/dasfaa': ['DASFAA', 'data'], 'DB/pods': ['PODS', 'data'],
   'DB/sigkdd': ['KDD', 'data'], 'DB/icdm': ['ICDM', 'data'],
-  'DB/sigir': ['SIGIR', 'search'], 'DB/recsys': ['RecSys', 'search'],
+  'DB/sigir': ['SIGIR', 'search'], 'DB/recsys': ['ACM RecSys', 'search'],
   'MX/www': ['WWW', 'search'], 'DB/wsdm': ['WSDM', 'search'],
   'DB/cikm': ['CIKM', 'search'], 'AI/aaai': ['AAAI', 'ai'],
   'AI/ijcai': ['IJCAI', 'ai'], 'AI/icml': ['ICML', 'ai'],
   'AI/iclr': ['ICLR', 'ai'], 'AI/nips': ['NeurIPS', 'ai'],
-  'CG/mm': ['ACM MM', 'ai']
+  'CG/mm': ['ACM Multimedia', 'ai']
 };
 
 // PT is a daylight-saving zone; fixed UTC-8 would shift summer deadlines by an hour.

@@ -40,16 +40,21 @@ test('monthly and multi-round venues choose the next published round, including 
   assert.equal(nextSubmission(wsdm.timeline, wsdm.timezone, now).round.comment, 'Short Paper');
 });
 
-test('all 17 requested series are present; pending dates and multiple future editions survive', () => {
+test('all 18 requested series are present; pending dates and multiple future editions survive', () => {
   const editions = collectEditions(snapshot.conferences, now);
-  assert.equal(Object.keys(VENUES).length, 17);
-  assert.equal(new Set(editions.map(row => row.key)).size, 17);
-  for (const name of ['KDD', 'WSDM', 'CIKM', 'IJCAI', 'RecSys', 'ICML', 'ICLR', 'NeurIPS', 'ACM MM']) assert.ok(editions.some(row => row.name === name), name);
-  assert.equal(editions.filter(row => row.name === 'ICDM').length, 2);
-  const icml = editions.find(row => row.name === 'ICML');
-  assert.equal(icml.year, 2027);
-  assert.equal(icml.next, null);
-  assert.equal(icml.timeline[0].deadline, 'TBD');
+  assert.equal(Object.keys(VENUES).length, 18);
+  assert.equal(new Set(editions.map(row => row.key)).size, 18);
+  for (const name of ['KDD', 'DASFAA', 'WSDM', 'CIKM', 'IJCAI', 'ACM RecSys', 'ICML', 'ICLR', 'NeurIPS', 'ACM Multimedia']) assert.ok(editions.some(row => row.name === name), name);
+  const dasfaa = editions.find(row => row.name === 'DASFAA');
+  assert.equal(dasfaa.next.time, Date.parse('2026-11-26T11:59:59Z'));
+  assert.deepEqual([dasfaa.rank.ccf, dasfaa.rank.core], ['B', 'B']);
+  const recsys = editions.find(row => row.name === 'ACM RecSys');
+  assert.equal(recsys.year, 2027);
+  assert.equal(recsys.next, null);
+  assert.equal(recsys.timeline[0].deadline, 'TBD');
+  const icdm = snapshot.conferences.find(row => row.conference_key === 'DB/icdm');
+  const futureEdition = { ...icdm.confs[0], year: 2028, opening: '2028-11-01 08:00:00', timeline: [] };
+  assert.equal(collectEditions([{ ...icdm, confs: [icdm.confs[0], futureEdition] }], now).length, 2);
   assert.ok(editions.filter(row => row.next).every((row, i, all) => !i || row.next.time >= all[i - 1].next.time));
   assert.deepEqual(collectEditions([{ conference_key: 'DB/unrelated', confs: [{ year: 2027 }] }], now), []);
 });
@@ -71,6 +76,6 @@ test('live loading rejects HTTP errors and malformed data so the snapshot can re
     globalThis.fetch = async () => ({ ok: true, json: async () => ({ conferences: [] }) });
     await assert.rejects(fetchConferences(snapshot.source), /unavailable/);
     globalThis.fetch = async () => ({ ok: true, json: async () => snapshot });
-    assert.equal((await fetchConferences(snapshot.source)).length, 17);
+    assert.equal((await fetchConferences(snapshot.source)).length, 18);
   } finally { globalThis.fetch = originalFetch; }
 });
