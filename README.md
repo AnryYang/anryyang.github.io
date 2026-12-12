@@ -90,6 +90,7 @@ Miscellaneous 顶部的 Conference DDLs 在打开页面时读取 CCFDDL 的公�
 所有投稿时间统一为香港时间；原始时间和时区保留在日期提示中，Pacific Time 按夏令时换算。
 多轮与月度投稿均保留，Short Paper 和源数据中的暂定说明明确显示，不推算未公布的日期。
 网络失败时保留最近可用的数据并显示其日期；本地备用快照来自 CCFDDL（MIT 授权，见 `assets/data/ccfddl-LICENSE.txt`）。
+官网已公布但 CCFDDL 尚未收录的轮次可补入快照的 `timeline`，注明 `source` 和 `verified_on`；刷新时仅补齐缺失的轮次，上游收录后优先采用上游数据。
 新增关注会议时更新模块的 `VENUES` 与备用快照；课程、书籍及阅读列表保留在四个折叠分组中。
 运行 `node --test _tests/conference_deadlines_test.mjs` 检查时区、摘要门槛、多轮截止和失败处理；
 构建后运行 `bundle exec ruby _tests/misc_test.rb` 检查页面结构与资源链接。

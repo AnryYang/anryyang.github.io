@@ -36,8 +36,9 @@ redirect_from:
 <p class="resources-intro">A compact collection of courses, books and reading lists. Expand a topic to explore.</p>
 <div class="research-resources" markdown="1">
 <details class="resource-group" markdown="1">
-<summary><i class="fa fa-graduation-cap" aria-hidden="true"></i> Courses <span>14 selected courses</span></summary>
+<summary><i class="fa fa-graduation-cap" aria-hidden="true"></i> Courses <span>15 selected courses</span></summary>
 
+- Stanford [CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/) by Diyi Yang, Michael Ryan and John Yang
 - UMASS [COMPSCI 514: Algorithms for Data Science](https://people.cs.umass.edu/~cmusco/CS514S20/schedule.html) by Cameron Musco
 - CMU [Database Systems (15-445/645)](https://15445.courses.cs.cmu.edu/fall2019/schedule.html) by Andy Pavlo
 - CMU [Advanced Database Systems (15-721)](https://15721.courses.cs.cmu.edu/spring2020/schedule.html) by Andy Pavlo

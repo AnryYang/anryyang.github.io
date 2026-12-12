@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { VENUES, parseDeadline, nextSubmission, collectEditions, remaining, safeUrl, fetchConferences } from '../assets/js/conference-deadlines.mjs';
+import { VENUES, parseDeadline, nextSubmission, supplementRounds, collectEditions, remaining, safeUrl, fetchConferences } from '../assets/js/conference-deadlines.mjs';
 
 const snapshot = JSON.parse(readFileSync(new URL('../_data/conference_deadlines.json', import.meta.url), 'utf8'));
 const now = Date.parse('2026-11-03T04:00:00Z');
@@ -38,6 +38,28 @@ test('monthly and multi-round venues choose the next published round, including 
   assert.equal(next.paper, Date.parse('2026-12-02T01:00:00Z'));
   const wsdm = snapshot.conferences.find(row => row.conference_key === 'DB/wsdm').confs[0];
   assert.equal(nextSubmission(wsdm.timeline, wsdm.timezone, now).round.comment, 'Short Paper');
+});
+
+test('KDD 2027 Cycle 2 survives a stale live feed and yields to an upstream update', () => {
+  const kdd = snapshot.conferences.find(row => row.conference_key === 'DB/sigkdd');
+  const edition = kdd.confs.find(row => row.year === 2027);
+  const stale = { ...kdd, confs: [{ ...edition, timeline: edition.timeline.slice(0, 1) }] };
+  const merged = supplementRounds([stale], snapshot.conferences);
+  const next = collectEditions(merged, Date.parse('2026-12-12T04:00:00Z'))[0].next;
+  assert.equal(next.index, 1);
+  assert.equal(next.round.comment, 'Research Track · Cycle 2');
+  assert.equal(next.time, Date.parse('2027-01-19T11:59:59Z'));
+  assert.equal(next.paper, Date.parse('2027-01-26T11:59:59Z'));
+  assert.equal(next.abstractNext, true);
+  assert.equal(stale.confs[0].timeline.length, 1);
+  assert.equal(nextSubmission(merged[0].confs[0].timeline, edition.timezone, Date.parse('2027-01-20T00:00:00Z')).abstractNext, false);
+  assert.equal(nextSubmission(merged[0].confs[0].timeline, edition.timezone, Date.parse('2027-01-27T00:00:00Z')), null);
+  const upstreamRound = { abstract_deadline: '2027-01-18 23:59:59', deadline: '2027-01-26 23:59:59', comment: 'Updated Cycle 2' };
+  const upstream = { ...kdd, confs: [{ ...edition, timeline: [edition.timeline[0], upstreamRound] }] };
+  assert.deepEqual(supplementRounds([upstream], snapshot.conferences)[0].confs[0].timeline, upstream.confs[0].timeline);
+  const onlyCurrentCycle = { ...kdd, confs: [{ ...edition, timeline: [upstreamRound] }] };
+  assert.deepEqual(supplementRounds([onlyCurrentCycle], snapshot.conferences)[0].confs[0].timeline, [upstreamRound]);
+  assert.equal(supplementRounds([stale], [])[0], stale);
 });
 
 test('all 18 requested series are present; pending dates and multiple future editions survive', () => {

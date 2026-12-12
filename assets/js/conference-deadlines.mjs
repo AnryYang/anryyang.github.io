@@ -51,6 +51,24 @@ export function nextSubmission(timeline, zone, now) {
   }).sort((a, b) => a.time - b.time)[0] || null;
 }
 
+// Official CFPs can precede the live feed; use sourced local rounds only while absent upstream.
+export function supplementRounds(conferences, fallback) {
+  return conferences.map(conference => {
+    const saved = fallback.find(row => row.conference_key === conference.conference_key);
+    if (!saved || !Array.isArray(conference.confs)) return conference;
+    return { ...conference, confs: conference.confs.map(edition => {
+      const timeline = [...(edition.timeline || [])];
+      const savedEdition = saved.confs.find(row => +row.year === +edition.year);
+      (savedEdition?.timeline || []).forEach((round, index) => {
+        const published = timeline.some(current => current.deadline === round.deadline ||
+          (round.abstract_deadline && current.abstract_deadline === round.abstract_deadline));
+        if (round.source && !timeline[index] && !published) timeline[index] = round;
+      });
+      return { ...edition, timeline };
+    }) };
+  });
+}
+
 export function collectEditions(conferences, now = Date.now()) {
   const today = new Date(now).toISOString().slice(0, 10);
   return conferences.flatMap(conference => {
@@ -174,8 +192,9 @@ function conferenceCard(edition) {
     details.append(list); card.append(details);
   }
   const links = element('div', 'ddl-card-links');
+  const roundSource = edition.next?.round.source || (edition.timeline || []).find(round => round.source)?.source;
   links.append(link('Conference website ↗', edition.link), link('Data source ↗',
-    `https://github.com/ccfddl/ccf-deadlines/blob/main/conference/${edition.key.split('/').map(encodeURIComponent).join('/')}.yml`));
+    roundSource || `https://github.com/ccfddl/ccf-deadlines/blob/main/conference/${edition.key.split('/').map(encodeURIComponent).join('/')}.yml`));
   card.append(links);
   return card;
 }
@@ -214,7 +233,7 @@ function startDashboard(root) {
   view.addEventListener('change', render);
   async function refresh() {
     try {
-      conferences = await fetchConferences(snapshot.source);
+      conferences = supplementRounds(await fetchConferences(snapshot.source), snapshot.conferences);
       render();
       lastUpdated = `${hongKongDate.format(Date.now())} HKT`;
       status.classList.remove('is-cached');
