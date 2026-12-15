@@ -44,17 +44,13 @@ Our group seeks to develop efficient algorithms, models, and systems for managin
 
 <h2 class="team-section-title">Former Members <span class="section-count">{{ site.data.team.former.size }}</span></h2>
 
-<ul class="team-alumni" role="list">
+<ul class="team-alumni" role="list" tabindex="0" aria-label="Former members">
 {% for member in site.data.team.former %}
   <li class="team-alumnus">
-    <div>
-      <h3>{% if member.url %}<a href="{{ member.url | escape }}">{{ member.name | escape }}</a>{% else %}{{ member.name | escape }}{% endif %}</h3>
-      <p class="member-role">{{ member.role | escape }}</p>
-    </div>
-    <div>
-      <p class="member-placement">{{ member.placement | escape }}</p>
-      {% if member.publications %}<p class="member-publications">{{ member.publications | escape }}</p>{% endif %}
-    </div>
+    <h3>{% if member.url %}<a href="{{ member.url | escape }}">{{ member.name | escape }}</a>{% else %}{{ member.name | escape }}{% endif %}</h3>
+    <p class="member-role">{{ member.role | escape }}</p>
+    <p class="member-placement">{{ member.placement | escape }}</p>
+    {% if member.publications %}<p class="member-publications">{{ member.publications | escape }}</p>{% endif %}
   </li>
 {% endfor %}
 </ul>
